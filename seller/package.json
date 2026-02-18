@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "prestart": "dotenv -e .env -- node scripts/generate-env.js",
-    "start": "dotenv -e .env -- sh -c 'node scripts/generate-env.js && serve -s dist/vendor -l tcp://0.0.0.0:${PORT:-4200}'"
+    "start": "node init && dotenv -e .env -- sh -c 'node scripts/generate-env.js && serve -s dist/vendor -l tcp://0.0.0.0:${PORT:-4200}'"
   },
   "dependencies": {
     "serve": "^14.2.0",
